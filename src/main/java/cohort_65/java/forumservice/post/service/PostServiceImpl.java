@@ -4,6 +4,7 @@ import cohort_65.java.forumservice.post.dao.PostRepository;
 import cohort_65.java.forumservice.post.dto.CommentDto;
 import cohort_65.java.forumservice.post.dto.NewPostDto;
 import cohort_65.java.forumservice.post.dto.PostDto;
+import cohort_65.java.forumservice.post.dto.exception.PostNotFoundException;
 import cohort_65.java.forumservice.post.model.Comment;
 import cohort_65.java.forumservice.post.model.Post;
 import lombok.RequiredArgsConstructor;
