@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface PostService {
+
     PostDto addNewPost (NewPostDto newPostDto, String author);
     PostDto findPostById(String id);
     List<PostDto> findPostsByAuthor(String author);

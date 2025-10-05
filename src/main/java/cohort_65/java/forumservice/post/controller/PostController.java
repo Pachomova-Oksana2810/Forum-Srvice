@@ -16,7 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PostController {
 
-    private final PostService postService;
+     final PostService postService;
 
     @PostMapping("/post/{author}")
     public PostDto addNewPost(@RequestBody NewPostDto newPostDto,

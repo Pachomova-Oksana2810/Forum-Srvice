@@ -12,6 +12,7 @@ import java.util.Set;
 @AllArgsConstructor
 @Builder
 public class PostDto {
+    @Setter
     String id;
     String title;
     String content;

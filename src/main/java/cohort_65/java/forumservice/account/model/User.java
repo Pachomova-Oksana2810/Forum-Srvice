@@ -14,6 +14,7 @@ import java.util.Set;
 @NoArgsConstructor
 @EqualsAndHashCode(of = {"login"})
 public class User {
+    @Setter
     String id;
     @Setter
     String login;

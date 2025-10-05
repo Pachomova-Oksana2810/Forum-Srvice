@@ -14,4 +14,3 @@ public interface AccountService {
     UserDto removeRole(String login, Role role);
 }
 
-

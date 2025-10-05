@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -95,8 +96,7 @@ public class PostServiceImpl implements PostService {
             post.setContent(updateDto.getContent());
         }
         if (updateDto.getTags() != null) {
-            post.getTags().clear();
-            post.getTags().addAll(updateDto.getTags());
+            post.setTags(new HashSet<>(updateDto.getTags()));
         }
         post = postRepository.save(post);
         return modelMapper.map(post, PostDto.class);
