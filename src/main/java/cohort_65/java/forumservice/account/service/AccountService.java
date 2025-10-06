@@ -12,6 +12,8 @@ public interface AccountService {
     UserDto updateUser(String login, UpdateUserDto dto);
     UserDto addRole(String login, Role role);
     UserDto removeRole(String login, Role role);
+    void updatePassword(String login, String newPassword);
 }
+
 
 

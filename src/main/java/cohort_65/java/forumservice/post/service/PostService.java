@@ -13,8 +13,10 @@ public interface PostService {
     List<PostDto> findPostsByAuthor(String author);
     List<PostDto> findPostsByTags(List<String> tags);
     List<PostDto> findPostsByPeriod(LocalDateTime from, LocalDateTime to);
+    List<PostDto> getAllPosts();
     PostDto addLike(String id);
     PostDto addComment(String id, CommentDto commentDto);
     void deletePost(String id);
     PostDto updatePost(String id, NewPostDto updateDto);
+    boolean isOwner(String postId, String username);
 }

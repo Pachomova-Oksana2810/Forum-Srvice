@@ -8,6 +8,7 @@ import cohort_65.java.forumservice.account.model.Role;
 import cohort_65.java.forumservice.account.model.User;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,10 +16,21 @@ import org.springframework.stereotype.Service;
 public class AccountServiceImpl implements AccountService {
     final UserRepository userRepository;
     final ModelMapper modelMapper;
+    final PasswordEncoder passwordEncoder;
 
     @Override
     public UserDto register(RegisterUserDto dto) {
         User user = new User(dto.getLogin(), dto.getPassword(), dto.getFirstName(), dto.getLastName());
+        String password = passwordEncoder.encode(user.getPassword());
+        user.setPassword(password);
+        
+        // Добавляем роль ADMIN для первого пользователя, остальным USER
+        if (userRepository.count() == 0) {
+            user.addRole(Role.ADMIN);
+        } else {
+            user.addRole(Role.USER);
+        }
+        
         user = userRepository.save(user);
         return modelMapper.map(user, UserDto.class);
     }
@@ -59,6 +71,14 @@ public class AccountServiceImpl implements AccountService {
         user.removeRole(role);
         user = userRepository.save(user);
         return modelMapper.map(user, UserDto.class);
+    }
+
+    @Override
+    public void updatePassword(String login, String newPassword) {
+        User user = userRepository.findByLogin(login).orElseThrow();
+        String encodedPassword = passwordEncoder.encode(newPassword);
+        user.setPassword(encodedPassword);
+        userRepository.save(user);
     }
 }
 

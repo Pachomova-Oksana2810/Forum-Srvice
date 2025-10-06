@@ -26,6 +26,7 @@ public class Post {
     @Setter
     String author;
     LocalDateTime dateCreated = LocalDateTime.now();
+    @Setter
     Set<String> tags = new HashSet<>();
     Integer likes = 0;
     List<Comment> comments = new ArrayList<Comment>();
