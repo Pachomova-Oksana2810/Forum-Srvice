@@ -5,6 +5,7 @@ import cohort_65.java.forumservice.account.dto.UpdateUserDto;
 import cohort_65.java.forumservice.account.dto.UserDto;
 import cohort_65.java.forumservice.account.service.AccountService;
 import cohort_65.java.forumservice.account.model.Role;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +18,7 @@ public class AccountController {
     private final AccountService accountService;
 
     @PostMapping("/register")
-    public UserDto register(@RequestBody RegisterUserDto dto) {
+    public UserDto register(@Valid @RequestBody RegisterUserDto dto) {
         return accountService.register(dto);
     }
 
@@ -35,7 +36,7 @@ public class AccountController {
 
     @PutMapping("/user/{login}")
     @PreAuthorize("hasRole('ADMIN') or authentication.name == #login")
-    public UserDto updateUser(@PathVariable String login, @RequestBody UpdateUserDto dto) {
+    public UserDto updateUser(@PathVariable String login, @Valid @RequestBody UpdateUserDto dto) {
         return accountService.updateUser(login, dto);
     }
 

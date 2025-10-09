@@ -4,6 +4,7 @@ import cohort_65.java.forumservice.post.dto.NewPostDto;
 import cohort_65.java.forumservice.post.dto.PostDto;
 import cohort_65.java.forumservice.post.dto.CommentDto;
 import cohort_65.java.forumservice.post.service.PostService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +22,7 @@ public class PostController {
 
     @PostMapping("/post/{author}")
     @PreAuthorize("authentication.name == #author")
-    public PostDto addNewPost(@RequestBody NewPostDto newPostDto,
+    public PostDto addNewPost(@Valid @RequestBody NewPostDto newPostDto,
                               @PathVariable String author) {
         return postService.addNewPost(newPostDto, author);
     }
@@ -64,7 +65,7 @@ public class PostController {
     @PreAuthorize("authentication.name == #author")
     public PostDto addComment(@PathVariable String id, 
                               @PathVariable String author,
-                              @RequestBody CommentDto commentDto) {
+                              @Valid @RequestBody CommentDto commentDto) {
         return postService.addComment(id, commentDto);
     }
 
@@ -76,7 +77,7 @@ public class PostController {
 
     @PutMapping("/post/{id}")
     @PreAuthorize("@postService.isOwner(#id, authentication.name)")
-    public PostDto updatePost(@PathVariable String id, @RequestBody NewPostDto updateDto) {
+    public PostDto updatePost(@PathVariable String id, @Valid @RequestBody NewPostDto updateDto) {
         return postService.updatePost(id, updateDto);
     }
 }

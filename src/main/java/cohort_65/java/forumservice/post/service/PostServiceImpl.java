@@ -4,7 +4,7 @@ import cohort_65.java.forumservice.post.dao.PostRepository;
 import cohort_65.java.forumservice.post.dto.CommentDto;
 import cohort_65.java.forumservice.post.dto.NewPostDto;
 import cohort_65.java.forumservice.post.dto.PostDto;
-import cohort_65.java.forumservice.post.dto.exception.PostNotFoundException;
+import cohort_65.java.forumservice.exceptionHandler.PostNotFoundException;
 import cohort_65.java.forumservice.post.model.Comment;
 import cohort_65.java.forumservice.post.model.Post;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +33,8 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostDto findPostById(String id) {
-        Post post = postRepository.findById(id).orElseThrow();
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new PostNotFoundException(id));
         return modelMapper.map(post, PostDto.class);
     }
 
@@ -63,7 +64,8 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostDto addLike(String id) {
-        Post post = postRepository.findById(id).orElseThrow();
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new PostNotFoundException(id));
         post.addLike();
         post = postRepository.save(post);
         return modelMapper.map(post, PostDto.class);
@@ -71,7 +73,8 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostDto addComment(String id, CommentDto commentDto) {
-        Post post = postRepository.findById(id).orElseThrow();
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new PostNotFoundException(id));
         Comment comment = new Comment(commentDto.getUser(), commentDto.getMessage());
         post.addComment(comment);
         post = postRepository.save(post);
@@ -80,15 +83,16 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void deletePost(String id) {
-        if (postRepository.existsById(id)) {
-            postRepository.deleteById(id);
+        if (!postRepository.existsById(id)) {
+            throw new PostNotFoundException(id);
         }
+        postRepository.deleteById(id);
     }
 
     @Override
     public PostDto updatePost(String id, NewPostDto updateDto) {
-        Optional<Post> optionalPost = postRepository.findById(id);
-        Post post = optionalPost.orElseThrow();
+        Post post = postRepository.findById(id)
+                .orElseThrow(() -> new PostNotFoundException(id));
         if (updateDto.getTitle() != null) {
             post.setTitle(updateDto.getTitle());
         }
